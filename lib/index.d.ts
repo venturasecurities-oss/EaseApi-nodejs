@@ -3,6 +3,8 @@ export interface EaseApiTickerParams {
   client_id: string;
   auth_token?: string;
   authorization?: string;
+  /** Allow IPv6 connections. Defaults to false (IPv4 only). */
+  enable_ipv6?: boolean;
 }
 
 export class EaseApiTicker {
@@ -14,7 +16,7 @@ export class EaseApiTicker {
   static EXCHANGE_FNO: string;
   static EXCHANGE_BFO: string;
 
-  constructor(params: EaseApiTickerParams | string, clientId?: string, authToken?: string);
+  constructor(params: EaseApiTickerParams | string, clientId?: string, authToken?: string, enableIpv6?: boolean);
 
   on_connect: ((client: EaseApiTicker, response: any) => void) | null;
   on_ticks: ((client: EaseApiTicker, ticks: any) => void) | null;
@@ -33,7 +35,7 @@ export class EaseApiTicker {
 }
 
 export class EaseApiGateway {
-  constructor(params: { app_key: string; debug?: boolean; disable_ssl?: boolean });
+  constructor(params: { app_key: string; debug?: boolean; disable_ssl?: boolean; enable_ipv6?: boolean });
   setClientId(clientId: string): void;
   setAuthToken(authToken: string): void;
   setRefreshToken(refreshToken: string): void;

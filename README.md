@@ -39,6 +39,33 @@ const easeapi = new EaseApiGateway({
 });
 ```
 
+## 🌐 IPv4 / IPv6 Connections
+
+Connections are **IPv4 only by default**, so the SDK behaves the same on
+dual-stack and IPv4-only machines. To let the operating system pick IPv4 or
+IPv6 (dual stack), pass `enable_ipv6: true`:
+
+```javascript
+// HTTP APIs (default: IPv4 only)
+const easeapi = new EaseApiGateway({
+  app_key: "YOUR_APP_KEY",
+  enable_ipv6: true,
+});
+
+// WebSocket / ticker (default: IPv4 only)
+const { EaseApiTicker } = require("ventura-easeapi");
+
+const ticker = new EaseApiTicker({
+  app_key: APP_KEY,
+  client_id: CLIENT_ID,
+  auth_token: AUTH_TOKEN,
+  enable_ipv6: true,
+});
+```
+
+You only need this if your machine or network reaches the API over IPv6 (for
+example an IPv6-only/NAT64 network, or DNS that returns only AAAA records).
+
 ## 🔑 Authentication Flow
 
 ```javascript
